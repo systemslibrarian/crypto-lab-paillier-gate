@@ -19,7 +19,7 @@ The demo lets you generate a Paillier keypair, encrypt and decrypt messages, com
 
 To make the homomorphic "magic" observable rather than asserted, the demo also includes:
 
-- A **homomorphic-addition ledger** in Step 3 that shows the full `Enc(A)`, `Enc(B)`, and product ciphertexts with a literal `× (mod N²)` operator and a `decrypt →` arrow to `A + B`, plus an inline callout proving the product is *not* the integer sum of the two ciphertexts — the page decrypts that integer sum too and prints the wrong value it yields, so ciphertext multiplication being the operation that maps to plaintext addition is demonstrated, not claimed.
+- A **homomorphic-addition ledger** in Step 3 displays both ciphertexts, their product modulo N², and the decrypted sum modulo N. It also tries to decrypt the integer sum of the ciphertexts. That operation may fail, return a different residue or happen to agree for particular inputs.
 - A **ciphertext hand-off**: encrypt a value in Step 2 and send that exact ciphertext into Step 3 so you combine data you personally encrypted, instead of the demo re-encrypting behind the scenes.
 - A **repeated-encryption** stack (an *Encrypt again* button) that illustrates Paillier's probabilistic randomness: the stack counts distinct ciphertexts and the decryptions matching the original plaintext. Each row is decrypted with the private key as it is added and captioned with that decryption. This observation does not prove semantic security; the original Paillier result establishes that property under the decisional composite residuosity assumption.
 - A **re-randomize** control that folds a fresh `rᴺ` factor into an existing ciphertext using only the public key — the ciphertext normally changes, the plaintext is preserved, and the new row's caption is the real decryption of the refreshed ciphertext.
@@ -36,7 +36,7 @@ The two scenarios make deliberately different arguments. Scenario A models the a
 - The implementation uses small educational key sizes and does not constant-time its modular arithmetic, so its modular exponentiation can leak secrets through timing or other side channels.
 - Reusing or omitting the fresh randomness `r` in `c = gᵐ · rᴺ mod N²` makes encryption deterministic and breaks semantic security.
 - Additive homomorphism is also malleability: anyone holding a ciphertext can add to it or rescale it, so Paillier alone provides no integrity and needs separate authentication.
-- Plaintexts must stay below the modulus `N`; an encrypted sum that overflows `N` wraps around modulo `N` and decrypts to the wrong value.
+- Plaintexts must stay below the modulus `N`; a sum at or above `N` decrypts to the correct residue, which differs from its ordinary integer sum.
 - Weak prime generation for `p` and `q`, or too small a modulus, lets an attacker factor `N` and recover the private key.
 - A MAC over this demo's voter identifier and ciphertext does not establish voter eligibility, prove that a plaintext is 0 or 1, prevent replay across election contexts, distribute decryption trust, or provide availability and public auditability.
 
@@ -67,7 +67,7 @@ npm run dev
 
 Paillier is built on the decisional composite residuosity assumption. The [original EUROCRYPT '99 paper](https://www.cs.tau.ac.il/~fiat/crypt07/papers/Pai99pai.pdf) proves Scheme 1 semantically secure if and only if that assumption holds; observing randomized samples in this demo illustrates the construction but is not that proof. Key generation picks two primes `p` and `q`, forms the modulus `N = p · q`, and uses the generator `g = N + 1`. A plaintext `m` is encrypted as `c = gᵐ · rᴺ mod N²` with fresh randomness `r`, so encrypting the same message can give different ciphertexts. Independent randomizers can also repeat. Decryption recovers `m` with the private values `λ = lcm(p−1, q−1)` and `μ = λ⁻¹ mod N` via `m = L(c^λ mod N²) · μ mod N`, where `L(x) = (x − 1) / N`.
 
-The scheme is **additively homomorphic**: multiplying two ciphertexts modulo `N²` decrypts to the sum of their plaintexts, and raising a ciphertext to a scalar power decrypts to the scaled plaintext. Those two facts are what make the encrypted aggregation and election-tally scenarios possible.
+The scheme is **additively homomorphic**: multiplying two ciphertexts modulo `N²` decrypts to `(A + B) mod N`. Raising the ciphertext for `A` to a nonnegative integer power `k` decrypts to `(k·A) mod N`. Those two facts are what make the encrypted aggregation and election-tally scenarios possible.
 
 All arithmetic uses native `BigInt`, randomness comes from the Web Crypto API (`crypto.getRandomValues`), and key generation runs in a Web Worker so the UI stays responsive during prime search.
 
@@ -89,7 +89,7 @@ Every push and pull request runs the typecheck, build, unit tests, and verificat
 
 ## Accessibility and Mobile
 
-The UI targets WCAG 2.1 AA and works down to small phone widths: a skip-to-content link, keyboard-visible focus rings, `aria-live` result regions and a labelled progress bar, AA-contrast text and controls in both light and dark themes, 44px touch targets, a 16px input-font floor to prevent iOS focus-zoom, `prefers-reduced-motion` support, and a fluid grid that reflows from four columns down to one.
+The UI targets WCAG 2.1 AA and works down to small phone widths: a skip-to-content link, keyboard-visible focus rings, `aria-live` result regions and a labelled progress bar, contrast checks on text and controls in the released dark theme, 44px touch targets, a 16px input-font floor to prevent iOS focus-zoom, `prefers-reduced-motion` support, and a fluid grid that reflows from four columns down to one.
 
 ## Tech Stack
 

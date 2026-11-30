@@ -139,7 +139,7 @@ app.innerHTML = `
         <article class="metric-card">
           <span class="metric-label">Generator g</span>
           <code id="metric-g">-</code>
-          <span class="metric-gloss">generator, fixed to N+1 — makes gᵐ = 1 + mN mod N², so the exponent m is recoverable</span>
+          <span class="metric-gloss">With g = N+1, the unblinded term gᵐ is congruent to 1 + mN modulo N². Decryption first removes the randomizer and uses the L function and μ to recover m.</span>
         </article>
         <article class="metric-card">
           <span class="metric-label">Private λ</span>
@@ -181,9 +181,9 @@ app.innerHTML = `
           </p>
           <p>
             The scheme is <strong>additively homomorphic</strong>: multiplying two ciphertexts modulo <code>N²</code>
-            decrypts to the <em>sum</em> of their plaintexts, and raising a ciphertext to a scalar power decrypts to the
-            scaled plaintext. Those two facts power Step 3 and both scenarios below. The catch: the plaintext sum must
-            stay below <code>N</code>, or it wraps (Step 3 lets you trigger that on purpose).
+            decrypts to <code>(A + B) mod N</code>. Raising the ciphertext for <code>A</code> to a nonnegative
+            integer power <code>k</code> decrypts to <code>(k·A) mod N</code>. These identities power Step 3
+            and both scenarios below. An ordinary sum at least <code>N</code> wraps.
           </p>
         </div>
       </details>
@@ -202,8 +202,9 @@ app.innerHTML = `
         <form id="encrypt-form" class="stack-form">
           <label class="field">
             <span>Plaintext message</span>
-            <input id="plaintext-input" inputmode="numeric" maxlength="${MAX_DECIMAL_DIGITS}" value="42" />
+            <input id="plaintext-input" inputmode="numeric" maxlength="${MAX_DECIMAL_DIGITS}" value="42" aria-describedby="plaintext-hint" />
           </label>
+          <p id="plaintext-hint" class="field-note">Enter a decimal integer from 0 through N−1, using at most ${MAX_DECIMAL_DIGITS} digits.</p>
           <div class="button-row">
             <button class="button" type="submit">Encrypt message</button>
             <button id="encrypt-again" class="button button-ghost" type="button" disabled>Encrypt again (same m)</button>
@@ -271,7 +272,7 @@ app.innerHTML = `
             <p class="section-kicker">Step 3</p>
             <h2>Homomorphic addition</h2>
           </div>
-          <p class="section-copy">Multiply two ciphertexts modulo N². The product is a brand-new ciphertext that decrypts to A + B — you never touched the plaintexts.</p>
+          <p class="section-copy">Multiply the ciphertexts modulo N². Their product decrypts to (A + B) mod N, without decrypting either operand individually.</p>
         </div>
 
         <form id="sum-form" class="stack-form">
@@ -310,11 +311,10 @@ app.innerHTML = `
         </div>
 
         <div class="ledger-insight" id="sum-insight" hidden>
-          <p><strong>The multiply → add mapping.</strong> The product ciphertext above is <em>not</em>
-          <code id="insight-catraw">Enc(A) + Enc(B)</code> — adding the two ciphertexts as plain integers gives
-          <code id="insight-badsum" class="insight-bad"></code>, which this page then actually decrypts, with the same
-          private key, to <code id="insight-baddec" class="insight-bad"></code>. Only their
-          <em>product mod N²</em> decrypts to A + B. Ciphertext multiplication is what maps to plaintext addition.</p>
+          <p><strong>The multiply → add mapping.</strong> Compare the product with the integer sum
+          <code>Enc(A) + Enc(B)</code> reduced modulo N²: <code id="insight-badsum" class="insight-bad"></code>.
+          The same private key returns <code id="insight-baddec" class="insight-bad"></code> for this comparison.
+          The product always decrypts to <code>(A + B) mod N</code>. The integer sum has no such guarantee.</p>
         </div>
 
         <div id="sum-result" class="result-box" role="status" aria-live="polite">The decrypted result will appear here.</div>
@@ -660,11 +660,11 @@ keygenWorker.addEventListener('message', (event: MessageEvent<WorkerMessage>) =>
     renderKeyPair(message.keyPair);
     setProgress('Keypair ready. The playground is unlocked.', 100);
     setResultBox(decryptResult, 'Paste any ciphertext from this page into the decrypt box, then decode it here.', 'success');
-    setResultBox(sumResult, 'Multiply two ciphertexts and compare the decrypted product with the plaintext sum.', 'success');
     // A fresh keypair invalidates every ciphertext on the page.
     resetSemanticDemo();
     resetHandoff();
-    resetLedger();
+    clearSlots();
+    setResultText(sumResult, 'Multiply the current ciphertexts to see their modular sum.', 'neutral');
     resetStepper();
     resetBallots();
     resetAggregation();
@@ -709,7 +709,8 @@ keyForm.addEventListener('submit', (event) => {
   decryptInput.value = '';
   resetSemanticDemo();
   resetHandoff();
-  resetLedger();
+  clearSlots();
+  setResultText(sumResult, 'Previous sum retired. Waiting for the new keypair.', 'neutral');
   resetStepper();
   resetBallots();
   resetAggregation();
@@ -903,6 +904,7 @@ addToLedgerButton.addEventListener('click', () => {
   clearButton?.addEventListener('click', clearSlots);
 
   handoffNote.textContent = `Sent Enc(${lastEncryption.message.toString()}) to slot ${slot.toUpperCase()}.`;
+  retireSum();
 });
 
 function clearSlots(): void {
@@ -913,6 +915,7 @@ function clearSlots(): void {
   sumAInput.classList.remove('slot-locked');
   sumBInput.classList.remove('slot-locked');
   sumSourceNote.innerHTML = 'Tip: in Step 2, hit <em>Send this ciphertext to Step 3</em> to add a ciphertext you made yourself into slot A or B.';
+  retireSum();
 }
 
 /**
@@ -957,11 +960,19 @@ function resetLedger(): void {
   ledgerBPlain.textContent = '';
   insightBadSum.textContent = '';
   insightBadDecrypt.textContent = '';
-  clearSlots();
 }
+
+function retireSum(): void {
+  resetLedger();
+  setResultText(sumResult, 'Inputs changed. Multiply the current ciphertexts to see their modular sum.', 'neutral');
+}
+
+sumAInput.addEventListener('input', retireSum);
+sumBInput.addEventListener('input', retireSum);
 
 sumForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  resetLedger();
 
   try {
     const keyPair = requireKeyPair();
@@ -992,9 +1003,8 @@ sumForm.addEventListener('submit', (event) => {
       : `<strong>${left} + ${right} = ${decryptedTotal.toString()}</strong>`;
     sumLedger.hidden = false;
 
-    // Show that ciphertext-multiply — not ciphertext-add — is what maps to
-    // plaintext-add: adding the two ciphertexts as integers gives a different,
-    // wrong value. (Reduced mod N² since ciphertexts live in that ring.)
+    // Compare with addition in the ciphertext ring. It need not decrypt or
+    // produce the expected modular plaintext sum.
     const naiveSum = (cA + cB) % keyPair.publicKey.N2;
     insightBadSum.textContent = preview(naiveSum);
 
@@ -1006,10 +1016,10 @@ sumForm.addEventListener('submit', (event) => {
     try {
       const naivePlaintext = decrypt(naiveSum, keyPair);
       naiveDecryption = naivePlaintext === plainSum % N
-        ? `${preview(naivePlaintext)} (a coincidence at this key size — regenerate a larger key)`
+        ? `${preview(naivePlaintext)} (the residues matched in this trial)`
         : preview(naivePlaintext);
     } catch {
-      naiveDecryption = 'nothing at all — it is not even a valid ciphertext';
+      naiveDecryption = 'no plaintext (the sum is not a valid ciphertext)';
     }
 
     insightBadDecrypt.textContent = naiveDecryption;
@@ -1022,8 +1032,7 @@ sumForm.addEventListener('submit', (event) => {
           `<strong>Modulus overflow.</strong> The true plaintext sum is <strong>${plainSum.toString()}</strong>, `
             + `but that is ≥ N (${preview(N)}).`,
           `The product ciphertext decrypts to <strong>${decryptedTotal.toString()}</strong> — i.e. `
-            + `(A + B) mod N. Paillier's plaintext space is the integers mod N; a sum that exceeds N wraps and the `
-            + `decryption is silently wrong. Real deployments bound inputs so the running total can never reach N.`,
+            + `(A + B) mod N. Paillier returns a correct residue. An application that needs the ordinary integer sum must keep that sum below N.`,
         ].join('<br /><br />'),
         'error',
       );
