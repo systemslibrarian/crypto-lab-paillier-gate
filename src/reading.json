@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Paillier construction",
+    "citation": "Pascal Paillier. Public-Key Cryptosystems Based on Composite Degree Residuosity Classes. Advances in Cryptology — EUROCRYPT ’99, 1999, pp. 223-238.",
+    "doi": "10.1007/3-540-48910-X_16",
+    "catalogId": "CM525",
+    "checkedUtc": "2026-12-21",
+    "note": "Original publication of the additively homomorphic construction demonstrated here."
+  }
+]
