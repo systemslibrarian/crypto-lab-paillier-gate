@@ -6,5 +6,29 @@
     "catalogId": "CM525",
     "checkedUtc": "2026-12-21",
     "note": "Original publication of the additively homomorphic construction demonstrated here."
+  },
+  {
+    "label": "Paillier generalization and voting applications",
+    "citation": "Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001.",
+    "doi": "10.1007/3-540-44586-2_9",
+    "catalogId": "CM600",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Damgård–Jurik follow-on generalizes Paillier and develops voting applications. It extends the encrypted-arithmetic learning path; the lab’s base Paillier implementation does not implement the full generalization."
+  },
+  {
+    "label": "Threshold Paillier follow-on",
+    "citation": "Pierre-Alain Fouque, Guillaume Poupard, Jacques Stern. Sharing Decryption in the Context of Voting or Lotteries. Financial Cryptography 2000, LNCS 1962, pp. 90–104, 2001.",
+    "doi": "10.1007/3-540-45472-1_7",
+    "catalogId": "CL20672",
+    "checkedUtc": "2026-12-22",
+    "note": "Original distributed Paillier construction for voting and lotteries. This is the threshold-decryption extension reading; the lab’s single-key encrypted tally does not itself distribute decryption authority."
+  },
+  {
+    "label": "From homomorphic encryption to multiparty computation",
+    "citation": "Ronald Cramer, Ivan Damgård, Jesper B. Nielsen. Multiparty Computation from Threshold Homomorphic Encryption. EUROCRYPT 2001, LNCS 2045, pp. 280–300, 2001.",
+    "doi": "10.1007/3-540-44987-6_18",
+    "catalogId": "EP2000-0055",
+    "checkedUtc": "2026-12-22",
+    "note": "Original construction showing how threshold homomorphic encryption supports secure multiparty computation. It provides a next step beyond the lab’s encrypted arithmetic and tally; the full MPC protocol is not implemented here."
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:42:17.173966+00:00",
+  "checkedUtc": "2026-12-22T02:44:26.432166+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -18,6 +18,109 @@
       "officialSource": "https://link.springer.com/chapter/10.1007/3-540-48910-X_16",
       "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48910-X_16",
       "editionNote": "The proceedings year is 1999 as verified on Springer. Crossref omits a usable issued/published date; this discrepancy is retained rather than treating the year as Crossref-verified."
+    },
+    {
+      "doi": "10.1007/3-540-44586-2_9",
+      "crossrefDoi": "10.1007/3-540-44586-2_9",
+      "title": "A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System",
+      "authors": [
+        "Ivan Damgård",
+        "Mads Jurik"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-44586-2_9",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44586-2_9",
+      "catalogId": "CM600",
+      "checkedUtc": "2026-12-22T02:44:26.431094+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-44586-2_9",
+      "catalogRowAtCheck": 47311,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-45472-1_7",
+      "crossrefDoi": "10.1007/3-540-45472-1_7",
+      "title": "Sharing Decryption in the Context of Voting or Lotteries",
+      "authors": [
+        "Pierre-Alain Fouque",
+        "Guillaume Poupard",
+        "Jacques Stern"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Pierre-Alain Fouque, Guillaume Poupard, Jacques Stern. Sharing Decryption in the Context of Voting or Lotteries. Financial Cryptography 2000, LNCS 1962, pp. 90–104, 2001.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-45472-1_7",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45472-1_7",
+      "catalogId": "CL20672",
+      "checkedUtc": "2026-12-22T02:44:26.431679+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-45472-1_7",
+      "editionNote": "FC 2000 proceedings published in 2001; conference and publication years are distinguished.",
+      "catalogRowAtCheck": 45472,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-44987-6_18",
+      "crossrefDoi": "10.1007/3-540-44987-6_18",
+      "title": "Multiparty Computation from Threshold Homomorphic Encryption",
+      "authors": [
+        "Ronald Cramer",
+        "Ivan Damgård",
+        "Jesper B. Nielsen"
+      ],
+      "editors": [],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Ronald Cramer, Ivan Damgård, Jesper B. Nielsen. Multiparty Computation from Threshold Homomorphic Encryption. EUROCRYPT 2001, LNCS 2045, pp. 280–300, 2001.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-44987-6_18",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44987-6_18",
+      "catalogId": "EP2000-0055",
+      "checkedUtc": "2026-12-22T02:44:26.432147+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-44987-6_18",
+      "editionNote": "Published conference chapter corresponding to the cataloged BRICS report/ePrint work EP2000-0055, whose catalog DOI is 10.7146/brics.v7i14.20141 (2000). Published chapter DOI selected for the reading; no report/chapter file-equivalence claim.",
+      "catalogRowAtCheck": 10514,
+      "catalogIdentityStatus": "Catalog records the 2000 BRICS report of the same titled work by Cramer, Damgård and Nielsen, DOI 10.7146/brics.v7i14.20141. Reading uses the published EUROCRYPT 2001 chapter DOI. Work lineage matched; report and chapter are not claimed to be byte-equivalent."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:44:26.432163+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-48910-X_16",
+        "catalogId": "CM525",
+        "catalogRowAtCheck": 47236,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Original publication of the additively homomorphic construction demonstrated here."
+      },
+      {
+        "doi": "10.1007/3-540-44586-2_9",
+        "catalogId": "CM600",
+        "catalogRowAtCheck": 47311,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "The original Damgård–Jurik follow-on generalizes Paillier and develops voting applications. It extends the encrypted-arithmetic learning path; the lab’s base Paillier implementation does not implement the full generalization."
+      },
+      {
+        "doi": "10.1007/3-540-45472-1_7",
+        "catalogId": "CL20672",
+        "catalogRowAtCheck": 45472,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Original distributed Paillier construction for voting and lotteries. This is the threshold-decryption extension reading; the lab’s single-key encrypted tally does not itself distribute decryption authority."
+      },
+      {
+        "doi": "10.1007/3-540-44987-6_18",
+        "catalogId": "EP2000-0055",
+        "catalogRowAtCheck": 10514,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog records the 2000 BRICS report of the same titled work by Cramer, Damgård and Nielsen, DOI 10.7146/brics.v7i14.20141. Reading uses the published EUROCRYPT 2001 chapter DOI. Work lineage matched; report and chapter are not claimed to be byte-equivalent.",
+        "selectionReason": "Original construction showing how threshold homomorphic encryption supports secure multiparty computation. It provides a next step beyond the lab’s encrypted arithmetic and tally; the full MPC protocol is not implemented here."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for original constructions, their security proofs and relevant implementation standards. Extensions and comparison readings are explicitly distinguished from the implemented lab; no cryptanalytic curation or change to scientific acceptance states."
 }
