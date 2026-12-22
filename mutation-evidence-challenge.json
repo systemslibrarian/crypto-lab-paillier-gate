@@ -1,0 +1,286 @@
+{
+  "recordedAt": "2026-12-22T07:29:12.954Z",
+  "testFile": "tests/ballot-boost.test.ts",
+  "sourceSha256": "d23d11d3a7c69d0db8010cd01ecf592c88096e14468187a3c674eef280e1c3ee",
+  "baselineArtifactSha256": "b31f3a36858540117768ccd231502661f7448ef744c49fe37ce611f61eec0af9",
+  "restoredArtifactSha256": "b31f3a36858540117768ccd231502661f7448ef744c49fe37ce611f61eec0af9",
+  "mutations": [
+    {
+      "name": "a tally that is too high is good enough",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "069ba7e328849ea8f577a79471c6e3eeff67db50d27caa554c12c46d267fa419",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "any other tally is good enough",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "68189d055822207e31c8673a882782232761cd62f6499b9933c67d34f97589b9",
+      "failedTest": "is won by multiplying in an encrypted boost, and never by adding, swapping or keeping ballots"
+    },
+    {
+      "name": "the exact tally is dropped from the win",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "f412a38a4ba440ed8ee5abbc6a588a81d642f962144629c713a25310f5d0f366",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "the refusal is dropped from the win",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "51e92975f1bb1dcbf6bfb46ea10e766ea806230a07be3c934f1efb3bc9ace25a",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "one good ballot is enough",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "44592e5f728d11a4e608fb18f1f5c3a2cae26121a5c83ad28c9dd7f9f024f9ea",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "missing ballots are forgiven",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8d20d49afcdf443be1fd011778be55cecfb736ec5c6215f8dc44cfadf6a41c6b",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "the decision of the tag check is ignored",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "d09437badf6aeda95f7cb97610f3a444d582c45e3ee32841df8608c1127c42a9",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "the box may also refuse an original ballot",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8410abcf910dc9c09b5c23d778679bfb68a3e90a2cfa93f24b1665314a253b57",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "the box may refuse another ballot instead",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "9a8314f3f69010b00ad1e5add6e4eb387dc4fa4b256d8945c504b46ea4aa16f3",
+      "failedTest": "needs the exact tally without the tag check and a refusal with it, for every ballot"
+    },
+    {
+      "name": "the tags are never checked",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "25b297a97ab18258a9a6455f52070668e0e90a9d829afeab4a5515d5907ad972",
+      "failedTest": "is won by multiplying in an encrypted boost, and never by adding, swapping or keeping ballots"
+    },
+    {
+      "name": "the tags are always checked",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "ac6148bfc3eeecc47c71b013821997df3c5ed971b0626f1b9b12697d6beb3648",
+      "failedTest": "is won by multiplying in an encrypted boost, and never by adding, swapping or keeping ballots"
+    },
+    {
+      "name": "all new ballots are tested together",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "9ff6370c589ce449d23e09dc454beb09803984bb26c5a905ed0302374a62e8d5",
+      "failedTest": "agrees with python-paillier and OpenSSL on every ciphertext, tag and tally"
+    },
+    {
+      "name": "a number that cannot be decrypted counts as 0",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8538c2989ae8e676c3068209c32eda10971e8c47cbab96f1f986ee9a002f1721",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the explanation forgets the tag check",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "66ba57eb9695f8e5fe05f975676832ec0225d98f59f975b1a52ca0b146e84513",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an unchanged ballot counts as rewritten",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "c7857f527f634c19a2f46aaf8a873930c913927e51b1900a6fdfa964469323dd",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every game has the same key pair",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "1d41216d03b0d81d12e91858edd6a52f7abc201aee190c3263d733ca5032417d",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "every game has the same MAC key",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "a11f10691860cfb82818a62affbef9ac294f4c07b09e60442c905c1d410642ba",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "every vote is 1",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "6d50d17c851ca6b395b26ba71fea27be35bf7cd695f71e319ff778faa468b464",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "every boost is the same",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "eb80510b8831ce94a7b7f4f39fedcd589e46323f07c080ef9467431f429cd82f",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "the largest boost is never drawn",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "f835511ae7348dd7bc5b9049ff4bac796e6a90d40b7b2eb1339ad7ee81063f54",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "the smallest boost is never drawn",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "b3f724488e5e03315adfc2b08107260649b877121abefb10a5f4c841101ff009",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "the honest tally is wrong",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8f7989b2db4c42b7916791b8a6d748d721d9d4da338e0dad18f82b1d860f1f21",
+      "failedTest": "holds a new election with new keys, votes, randomness and boosts for every game"
+    },
+    {
+      "name": "fewer ballots than the page says",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "1fb98c3c3175d97be5e26606126e144e275dd43e2bc904ceca31c7ec182b8f63",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "a key that Pollard p − 1 factors in some games",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "aa65afeefbe425d53c7d2a49a5f19de9119da0b0e63f086804c35e31583c7c3d",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the digit limit is one too small",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "c38fd9498d9e320b08ad8887ee1aed0319fd88ae71e13d51849898e2c7f0252d",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "88026464b597369593b420b71524f80641d2b627a33f6ef847a82e4224208245",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "fe1c33f89a9fd8d3c24b9b3038b638181669c9a09d134334eec5d31e3fac07e0",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "a smaller boost than the page says",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "ffc3aca369f4f068d60e7c72186fb339c79746ff4c15aa6ffcc40dc909763701",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "a larger boost than the page says",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "97d3453326478f5119148a91a17f44cbcba41bc3c43472b169ef73c8e28974e9",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the wrong modulus is disclosed",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "0d7c4bf4a209b374b2f1054ce3c048d4ae83d0645dc89f0d62be694292b98b4b",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the names of the voters are withheld",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "650b6baedf16f82e7b68671e091317654060224b1ee169fc12ed9c06ad3d9d9e",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the ciphertexts are withheld",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8e1372368df58da33b25eba8b89525e3d31b1222b3a8909493233b37b2ef404d",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the boosts are withheld",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "005e9d7535fbe8df60704dbe4bbed76cedea8030ea82161c8939da067db1a27c",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "the honest tally is disclosed before the answer",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "6d1b48d42f6b03993da4c1ae36adc5e75fd24b7db56352e80a6ec8e5d373d0b5",
+      "failedTest": "pins the limits and discloses only N, the voters, the ciphertexts and the boosts"
+    },
+    {
+      "name": "an answer that is not a list is read as an empty list",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "ea31f45528e7346db4eb7f1005c56b5d54383936d14b8a69222e6a37170d323f",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer list is accepted",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "a412974c04e559f083adcc3359d9989e7d02036d654fe499ea4e9697b81beb82",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "a shorter list is accepted",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "9abad2dc5346d541615b0391fd9fd0f2ca326d3f24d63794d7282db81d62fb26",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "numbers are accepted as well as text",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "01896d263104d262a52fd7eefe3c67204795bfd0ee58111e146fe3defcca6268",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "zero and leading zeros are accepted",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "72b387c412e75d7def33a121cb8fc089854f1a36a36b8a85121f3fd58634bdac",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "anything may follow the digits",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "8b7c2d0dd7580ecf91e6ad4e67acc4a2138b26279612fcc6dde6f36522a69907",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "the longest possible ciphertext is refused",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "b92f58a29de6321c2c5cc8dffa19f637e26142124dc3ce4d2c2ec0176ae79a55",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "ciphertexts must be smaller than N instead of N²",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "739e0dfa6f19aa965306efaaa8f0084196a3ca58d767f2cd813e34c1bfc47158",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "N² itself is accepted",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "c5ac16bd22fbe7426f50e485ab93bbe4e8f81f4d97de27a2a7fcad6ef2acf474",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "5652f273b40c1ca47c6468ac1309856fa80fbebb95f60f004a27b41d0e1d4eb5",
+      "failedTest": "stops the game on a wrong list, a wrong number, an argument to info() or too many calls"
+    },
+    {
+      "name": "the record hides a refusal",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "09c62b906589ef279bc44655878c3e6203ece8ac2b8fd10ad0596a2677e8e176",
+      "failedTest": "records what the ballot box did with every ballot"
+    },
+    {
+      "name": "the record shows the wrong tally",
+      "file": "src/challenge/ballot-boost.ts",
+      "artifactSha256": "62dcb1f40fe8269e16a75f9b157c05b0dbb39c58ad9a6fc793d76894585923bd",
+      "failedTest": "records what the ballot box did with every ballot"
+    }
+  ],
+  "allKilled": true
+}

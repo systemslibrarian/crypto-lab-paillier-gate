@@ -993,6 +993,64 @@ h2 {
   font-weight: 600;
 }
 
+/* ---------------------------------------------------------------------------
+   Student Challenge. The shared panel brings its own stylesheet.
+   --------------------------------------------------------------------------- */
+.shell > .challenge-callout {
+  margin: 0 0 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-strong));
+}
+.challenge-callout a { font-weight: 700; }
+
+#challenge {
+  position: relative; /* above the grid lines of body::before, like the other panels */
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #04211d;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg);
+  --student-surface: var(--bg-strong);
+  --student-surface-2: color-mix(in srgb, var(--bg) 50%, var(--bg-strong));
+  --student-surface-3: color-mix(in srgb, var(--accent) 12%, var(--bg-strong));
+  --student-border: var(--border);
+  --student-border-strong: var(--field-border);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--bg);
+  --student-ok: var(--success);
+  --student-ok-bg: color-mix(in srgb, var(--success) 14%, var(--bg-strong));
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warm);
+  --student-warning-bg: color-mix(in srgb, var(--warm) 14%, var(--bg-strong));
+  --student-alarm: var(--error);
+  --student-alarm-bg: color-mix(in srgb, var(--error) 14%, var(--bg-strong));
+  --student-alarm-ink: var(--ink);
+  --student-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+  --student-display: "Iowan Old Style", "Palatino Linotype", serif;
+  width: min(1200px, calc(100vw - 32px));
+  margin: 0 auto 1.5rem;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  scroll-margin-top: 5rem;
+}
+
+/* The shared panel has a .ledger of its own, which is a plain grid of numbers. */
+#challenge .ledger { padding: 0; border: 0; border-radius: 0; background: none; }
+
+@media (max-width: 960px) {
+  #challenge { width: min(100vw - 20px, 1200px); }
+}
+
+@media (max-width: 640px) {
+  #challenge { padding: 20px; border-radius: 24px; }
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

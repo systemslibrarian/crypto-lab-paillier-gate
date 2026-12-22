@@ -8,3 +8,4 @@ coverage/
 /.pw-browsers/
 /mutation-logs/
 chat.md
+__pycache__/

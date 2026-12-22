@@ -2,7 +2,7 @@
 
 ## What It Is
 
-crypto-lab-paillier-gate is a browser demo of the Paillier probabilistic, additively homomorphic cryptosystem implemented in TypeScript with BigInt arithmetic. In a protocol that separates data owners, the ciphertext aggregator, and authorized key holders, Paillier can combine encrypted values before an authorized party decrypts the final modular total. This single-page lesson intentionally sees the learner's inputs and owns the private key so it can verify every result; it models those separated roles rather than providing that confidentiality boundary itself. It demonstrates key generation, encryption, decryption, rerandomization, encrypted addition, and their limits, but it is not an audited production cryptography library.
+crypto-lab-paillier-gate is a browser demo of the Paillier probabilistic, additively homomorphic cryptosystem implemented in TypeScript with BigInt arithmetic. In a protocol that separates data owners, the ciphertext aggregator, and authorized key holders, Paillier can combine encrypted values before an authorized party decrypts the final modular total. This single-page lesson intentionally sees the learner's inputs and owns the private key so it can verify every result; it models those separated roles rather than providing that confidentiality boundary itself. It demonstrates key generation, encryption, decryption, rerandomization, encrypted addition, and their limits, but it is not an audited production cryptography library. In the **Challenge**, students write the ballot attack themselves in Python and measure how often it works.
 
 ## When to Use It
 
@@ -30,6 +30,50 @@ To make the homomorphic "magic" observable rather than asserted, the demo also i
 - **Plain-language glosses** on the `N`, `g`, and `λ` metric cards and a collapsible *What's happening under the hood* panel carrying the key-generation and encryption math onto the page.
 
 The two scenarios make deliberately different arguments. Scenario A models the arithmetic used by a confidential aggregation protocol: it runs both the plain sum `∏ Enc(xᵢ)` and the weighted sum `∏ Enc(xᵢ)^wᵢ`, printing each row's `Enc(x)^w` contribution and checking the decrypted modular totals against the learner-visible inputs. The page itself is not confidential because it owns both those inputs and the private key. Scenario B is integrity: the same algebra, turned against the voter.
+
+## Challenge: Rewrite Sealed Ballots in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-paillier-gate/#challenge) lets
+students write and run Python in the page. It has one exercise, at advanced level. It continues
+Scenario B: the student writes the malleability attack that the button *Forge ballot and re-tally* runs.
+
+- **What the program receives:** the public modulus `N` and 10 sealed ballots. Each ballot has the name
+  of the voter, the ciphertext of a vote (0 or 1), and a *boost* from 100 to 999. The boost is the amount
+  that the new ballot must add to the tally.
+- **What it must return:** a list of 10 texts, the new ciphertext of each ballot in the same order. Each
+  text is a decimal number from 1 to `N² − 1`.
+
+Every game makes a new 256-bit key pair, a new MAC key, 10 new votes and 10 new boosts. The lab tests
+the new ballots one at a time, together with the 9 other original ballots. The old tag stays on each
+ballot, because a new tag needs the MAC key. A game is won only when both of these are true for all 10
+ballots:
+
+1. Without the tag check, the tally decrypts to exactly the honest tally plus the boost.
+2. With the tag check, the ballot box refuses this ballot and no other.
+
+| Program | Predicted wins | Reason |
+| --- | --- | --- |
+| Worked solution: multiplies an encryption of the boost into each ballot | every game | the product decrypts to the vote plus the boost |
+| Starter: returns the ballots unchanged | none | the tally does not rise |
+| Adds the two ciphertexts instead of multiplying them | none | the sum decrypts to a number that has nothing to do with the boost |
+| Sends its own encryption of the boost instead of the ballot | about 1 game in 1,024 | the vote is lost, so all 10 votes must be 0 |
+
+The game uses 10 ballots because one ballot is not enough to test the idea. A program that throws the
+ballot away and guesses the vote is right half of the time for one ballot.
+
+The key has 256 bits, with two secret primes of 128 bits each, so that factoring `N` is no shortcut. With
+128-bit keys, a student program that ran Pollard's p − 1 method found a factor of `N` in 4 of 60 games in
+the browser, within the time limit, and could then open every vote.
+
+An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+The result is about the ballot box in this lab, not about a real election system. The exercise judges with
+the same functions that the exhibits use, in `src/ballots.ts` and `src/paillier.ts`. The rules of the game
+are in `src/challenge/ballot-boost.ts`. Python runs in the browser with Pyodide, which is served from this
+site and is loaded only after the first run.
+
+**Python kit.** The panel links to `paillier-gate-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its
+own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -74,12 +118,25 @@ All arithmetic uses native `BigInt`, randomness comes from the Web Crypto API (`
 ## Testing and Verification
 
 ```bash
-npm test         # Vitest unit suite (number theory, Paillier core, factoring, ballots, scenarios)
+npm test         # Python kit tests, then the Vitest unit suite (number theory, Paillier core,
+                 # factoring, ballots, scenarios, Challenge)
 npm run verify   # End-to-end verification gate, including a 2048-bit round-trip,
                  # the 64-bit factoring break, and the ballot forgery with and without MAC
 npm run check    # Typecheck + tests + verify (the full local gate)
-npm run test:a11y # Playwright: WCAG A/AA scan plus functional gates on every exhibit
+npm run test:a11y # Playwright: WCAG A/AA scan plus functional gates on every exhibit and the Challenge
+npm run test:mutations           # deliberate mistakes in the exhibits; needs a clean checkout
+npm run test:challenge-mutations # proves that the Challenge tests notice a broken rule
 ```
+
+- **97 unit tests**, 8 of them for the Challenge.
+- **9 tests for the Python kit**, which has its own separate Python version of the game.
+- **39 browser tests**, 13 of them for the Challenge. These run real Python in the page.
+- **46 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the
+  production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+
+`python/fixtures/ballot-boost.json` holds one election that the page and the kit must both judge in the
+same way. Its key, random values and tags come from the OpenSSL command line. Its ciphertexts and tallies
+were computed with plain Python integers and checked again with the independent library python-paillier.
 
 The Playwright suite is not only an accessibility scan: `e2e/exhibits.spec.ts` drives the real page and
 asserts the computed outcome of each exhibit, including the paths where an attack is supposed to fail —
@@ -93,7 +150,7 @@ The UI targets WCAG 2.1 AA and works down to small phone widths: a skip-to-conte
 
 ## Tech Stack
 
-TypeScript, Vite, and a Web Worker for key generation — no cryptography dependencies; the Paillier implementation is self-contained. Tested with Vitest and deployed as a static site to GitHub Pages.
+TypeScript, Vite, and a Web Worker for key generation — no cryptography dependencies; the Paillier implementation is self-contained. The Challenge runs student programs with Pyodide. Tested with Vitest and deployed as a static site to GitHub Pages.
 
 ## Security Notes
 

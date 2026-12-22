@@ -34,6 +34,7 @@ import {
   parseVoteList,
 } from './input';
 import { isCurrentKeySession } from './session';
+import { mountPaillierGateChallenge } from './student-challenge';
 import './style.css';
 
 type GenerateRequest = {
@@ -85,6 +86,7 @@ app.innerHTML = `
         </p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <section class="panel panel-wide">
       <div class="section-heading">
@@ -1717,3 +1719,17 @@ votesInput.addEventListener('input', () => {
 });
 
 updateControlState();
+
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountPaillierGateChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}
