@@ -35,7 +35,7 @@
     "doi": "10.1109/csf.2011.27",
     "catalogId": "EP2010-0625",
     "checkedUtc": "2026-12-23",
-    "note": "Finds a vulnerability in the ballot secrecy of Helios 2.0, an open-source end-to-end verifiable voting system, uses it to break voter privacy in a mock election, and proves a fix; a deployed counterpart to the lab’s warning that encrypted, tagged ballots in Scenario B are still not a complete election protocol."
+    "note": "Finds a vulnerability in the ballot secrecy of Helios 2.0, an open-source end-to-end verifiable voting system, uses it to break voter privacy in a mock election run with the Helios implementation, and presents a fix shown to meet a formal definition of ballot secrecy; an example from a real voting system of the lab’s warning that encrypted, tagged ballots in Scenario B are still not a complete election protocol."
   },
   {
     "label": "Paillier generalization and voting applications",
