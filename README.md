@@ -100,13 +100,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — ElGamal homomorphism and ciphertext re-randomization.
-- [crypto-lab-fhe-arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) — BGV/BFV fully homomorphic encryption with SIMD batching.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/#election) — a quorum opens the election total, with a 0-or-1 proof against dishonest voters. This lab instead uses one decryption key and a MAC against an outsider rewriting an honest ballot; that MAC cannot establish the voter's plaintext is a permitted vote.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — Shamir-based secure sum, an MPC alternative to HE aggregation.
-
 ## How It Works
 
 Paillier is built on the decisional composite residuosity assumption. The [original EUROCRYPT '99 paper](https://www.cs.tau.ac.il/~fiat/crypt07/papers/Pai99pai.pdf) proves Scheme 1 semantically secure if and only if that assumption holds; observing randomized samples in this demo illustrates the construction but is not that proof. Key generation picks two primes `p` and `q`, forms the modulus `N = p · q`, and uses the generator `g = N + 1`. A plaintext `m` is encrypted as `c = gᵐ · rᴺ mod N²` with fresh randomness `r`, so encrypting the same message can give different ciphertexts. Independent randomizers can also repeat. Decryption recovers `m` with the private values `λ = lcm(p−1, q−1)` and `μ = λ⁻¹ mod N` via `m = L(c^λ mod N²) · μ mod N`, where `L(x) = (x − 1) / N`.
@@ -170,11 +163,28 @@ Released under the [MIT License](LICENSE).
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Paillier construction.** Pascal Paillier. Public-Key Cryptosystems Based on Composite Degree Residuosity Classes. Advances in Cryptology — EUROCRYPT ’99, 1999, pp. 223-238. [doi:10.1007/3-540-48910-X_16](https://doi.org/10.1007/3-540-48910-X_16). Original publication of the additively homomorphic construction demonstrated here.
+- **Original Monte Carlo factoring method.** John M. Pollard. A Monte Carlo method for factorization. BIT Numerical Mathematics 15(3), pp. 331–334, 1975. [doi:10.1007/BF01933667](https://doi.org/10.1007/BF01933667). The original paper of the Monte Carlo factoring method known as Pollard rho. Attack the key in Step 1 runs it, in Brent’s variant, against the N of the key you just generated; when it splits N, the page rebuilds λ from the two primes and decrypts your Step 2 ciphertext.
+- **Brent’s variant of the rho method.** Richard P. Brent. An improved Monte Carlo factorization algorithm. BIT Numerical Mathematics 20(2), pp. 176–184, 1980. [doi:10.1007/BF01933190](https://doi.org/10.1007/BF01933190). An improved version of Pollard’s Monte Carlo factorization algorithm. It is the variant that the factoring worker behind Attack the key runs, so this is the algorithm whose steps the exhibit counts before it splits N or runs out of budget.
+- **Non-malleable encryption.** Danny Dolev, Cynthia Dwork, Moni Naor. Non-malleable cryptography. Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), pp. 542–552, 1991. [doi:10.1145/103418.103474](https://doi.org/10.1145/103418.103474). Defines non-malleable encryption: given a ciphertext, nobody can produce a different ciphertext whose plaintext is related to the first. Paillier lacks this property by design, and the Scenario B malleability attack and the Challenge exploit exactly that when they multiply an encryption of the boost into another voter’s ballot.
+- **Attack on ballot secrecy in an encrypted voting system.** Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011. [doi:10.1109/csf.2011.27](https://doi.org/10.1109/csf.2011.27). Finds a vulnerability in the ballot secrecy of Helios 2.0, an open-source end-to-end verifiable voting system, uses it to break voter privacy in a mock election, and proves a fix; a deployed counterpart to the lab’s warning that encrypted, tagged ballots in Scenario B are still not a complete election protocol.
 - **Paillier generalization and voting applications.** Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001. [doi:10.1007/3-540-44586-2_9](https://doi.org/10.1007/3-540-44586-2_9). The original Damgård–Jurik follow-on generalizes Paillier and develops voting applications. It extends the encrypted-arithmetic learning path; the lab’s base Paillier implementation does not implement the full generalization.
 - **Threshold Paillier follow-on.** Pierre-Alain Fouque, Guillaume Poupard, Jacques Stern. Sharing Decryption in the Context of Voting or Lotteries. Financial Cryptography 2000, LNCS 1962, pp. 90–104, 2001. [doi:10.1007/3-540-45472-1_7](https://doi.org/10.1007/3-540-45472-1_7). Original distributed Paillier construction for voting and lotteries. This is the threshold-decryption extension reading; the lab’s single-key encrypted tally does not itself distribute decryption authority.
 - **From homomorphic encryption to multiparty computation.** Ronald Cramer, Ivan Damgård, Jesper B. Nielsen. Multiparty Computation from Threshold Homomorphic Encryption. EUROCRYPT 2001, LNCS 2045, pp. 280–300, 2001. [doi:10.1007/3-540-44987-6_18](https://doi.org/10.1007/3-540-44987-6_18). Original construction showing how threshold homomorphic encryption supports secure multiparty computation. It provides a next step beyond the lab’s encrypted arithmetic and tally; the full MPC protocol is not implemented here.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+- [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+
+<!-- END GENERATED RELATED DEMOS -->

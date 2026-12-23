@@ -82,6 +82,71 @@
       "editionNote": "Published conference chapter corresponding to the cataloged BRICS report/ePrint work EP2000-0055, whose catalog DOI is 10.7146/brics.v7i14.20141 (2000). Published chapter DOI selected for the reading; no report/chapter file-equivalence claim.",
       "catalogRowAtCheck": 10514,
       "catalogIdentityStatus": "Catalog records the 2000 BRICS report of the same titled work by Cramer, Damgård and Nielsen, DOI 10.7146/brics.v7i14.20141. Reading uses the published EUROCRYPT 2001 chapter DOI. Work lineage matched; report and chapter are not claimed to be byte-equivalent."
+    },
+    {
+      "doi": "10.1007/BF01933667",
+      "title": "A Monte Carlo method for factorization",
+      "authors": [
+        "John M. Pollard"
+      ],
+      "year": 1975,
+      "venue": "BIT Numerical Mathematics",
+      "volume": "15",
+      "issue": "3",
+      "pages": "331-334",
+      "citation": "John M. Pollard. A Monte Carlo method for factorization. BIT Numerical Mathematics 15(3), pp. 331–334, 1975.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF01933667",
+      "catalogIdentityStatus": "Not in the Master Catalog (searched by title and author on 2026-12-23). OpenAlex has no abstract for this paper; its full-text index matches the words factorization and Monte Carlo. The note claims no more than the title and the lab’s own text (Attack the key in Step 1, src/factor.ts), which names the method Pollard rho."
+    },
+    {
+      "doi": "10.1007/BF01933190",
+      "title": "An improved Monte Carlo factorization algorithm",
+      "authors": [
+        "Richard P. Brent"
+      ],
+      "year": 1980,
+      "venue": "BIT Numerical Mathematics",
+      "volume": "20",
+      "issue": "2",
+      "pages": "176-184",
+      "citation": "Richard P. Brent. An improved Monte Carlo factorization algorithm. BIT Numerical Mathematics 20(2), pp. 176–184, 1980.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF01933190",
+      "catalogIdentityStatus": "Not in the Master Catalog (searched by title and author on 2026-12-23). OpenAlex has no abstract for this paper; its full-text index matches Pollard, Floyd, cycle and faster. The note claims no more than the title and the lab’s own text, which says the factoring worker runs Brent’s variant of Pollard rho."
+    },
+    {
+      "doi": "10.1145/103418.103474",
+      "title": "Non-malleable cryptography",
+      "authors": [
+        "Danny Dolev",
+        "Cynthia Dwork",
+        "Moni Naor"
+      ],
+      "year": 1991,
+      "venue": "Proceedings of the twenty-third annual ACM symposium on Theory of computing (STOC ’91)",
+      "pages": "542-552",
+      "catalogId": "CL10145",
+      "citation": "Danny Dolev, Cynthia Dwork, Moni Naor. Non-malleable cryptography. Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), pp. 542–552, 1991.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/103418.103474",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. The row gives the year 2000, the year of the SIAM Journal on Computing version (10.1137/S0097539795291562); OpenAlex gives 1991 for this STOC ’91 DOI, which the citation uses. The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1109/csf.2011.27",
+      "title": "Attacking and Fixing Helios: An Analysis of Ballot Secrecy",
+      "authors": [
+        "Véronique Cortier",
+        "Ben Smyth"
+      ],
+      "year": 2011,
+      "venue": "2011 IEEE 24th Computer Security Foundations Symposium (CSF)",
+      "pages": "297-311",
+      "catalogId": "EP2010-0625",
+      "citation": "Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2011.27",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. The row gives 2010, the year of the ePrint report 2010/625; OpenAlex gives 2011 for this published DOI, which the citation uses. The note follows the OpenAlex abstract."
     }
   ],
   "catalogSelection": {

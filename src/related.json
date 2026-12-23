@@ -1,0 +1,18 @@
+[
+  {
+    "id": "elgamal-plain",
+    "title": "ElGamal Plain"
+  },
+  {
+    "id": "fhe-arena",
+    "title": "FHE Arena"
+  },
+  {
+    "id": "threshold-decrypt",
+    "title": "Threshold Decrypt"
+  },
+  {
+    "id": "silent-tally",
+    "title": "Silent Tally"
+  }
+]

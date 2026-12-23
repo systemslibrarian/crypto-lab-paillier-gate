@@ -151,23 +151,36 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Paillier construction.</strong> Pascal Paillier. Public-Key Cryptosystems Based on Composite Degree Residuosity Classes. Advances in Cryptology — EUROCRYPT ’99, 1999, pp. 223-238. <a href="https://doi.org/10.1007/3-540-48910-X_16" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48910-X_16</a>. Original publication of the additively homomorphic construction demonstrated here.</li>
-      <li role="listitem"><strong>Paillier generalization and voting applications.</strong> Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier&#39;s Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001. <a href="https://doi.org/10.1007/3-540-44586-2_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44586-2_9</a>. The original Damgård–Jurik follow-on generalizes Paillier and develops voting applications. It extends the encrypted-arithmetic learning path; the lab’s base Paillier implementation does not implement the full generalization.</li>
-      <li role="listitem"><strong>Threshold Paillier follow-on.</strong> Pierre-Alain Fouque, Guillaume Poupard, Jacques Stern. Sharing Decryption in the Context of Voting or Lotteries. Financial Cryptography 2000, LNCS 1962, pp. 90–104, 2001. <a href="https://doi.org/10.1007/3-540-45472-1_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45472-1_7</a>. Original distributed Paillier construction for voting and lotteries. This is the threshold-decryption extension reading; the lab’s single-key encrypted tally does not itself distribute decryption authority.</li>
-      <li role="listitem"><strong>From homomorphic encryption to multiparty computation.</strong> Ronald Cramer, Ivan Damgård, Jesper B. Nielsen. Multiparty Computation from Threshold Homomorphic Encryption. EUROCRYPT 2001, LNCS 2045, pp. 280–300, 2001. <a href="https://doi.org/10.1007/3-540-44987-6_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44987-6_18</a>. Original construction showing how threshold homomorphic encryption supports secure multiparty computation. It provides a next step beyond the lab’s encrypted arithmetic and tally; the full MPC protocol is not implemented here.</li>
+      <li><strong>Paillier construction.</strong> Pascal Paillier. Public-Key Cryptosystems Based on Composite Degree Residuosity Classes. Advances in Cryptology — EUROCRYPT ’99, 1999, pp. 223-238. <a href="https://doi.org/10.1007/3-540-48910-X_16" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48910-X_16</a>. Original publication of the additively homomorphic construction demonstrated here.</li>
+      <li><strong>Original Monte Carlo factoring method.</strong> John M. Pollard. A Monte Carlo method for factorization. BIT Numerical Mathematics 15(3), pp. 331–334, 1975. <a href="https://doi.org/10.1007/BF01933667" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01933667</a>. The original paper of the Monte Carlo factoring method known as Pollard rho. Attack the key in Step 1 runs it, in Brent’s variant, against the N of the key you just generated; when it splits N, the page rebuilds λ from the two primes and decrypts your Step 2 ciphertext.</li>
+      <li><strong>Brent’s variant of the rho method.</strong> Richard P. Brent. An improved Monte Carlo factorization algorithm. BIT Numerical Mathematics 20(2), pp. 176–184, 1980. <a href="https://doi.org/10.1007/BF01933190" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01933190</a>. An improved version of Pollard’s Monte Carlo factorization algorithm. It is the variant that the factoring worker behind Attack the key runs, so this is the algorithm whose steps the exhibit counts before it splits N or runs out of budget.</li>
+      <li><strong>Non-malleable encryption.</strong> Danny Dolev, Cynthia Dwork, Moni Naor. Non-malleable cryptography. Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), pp. 542–552, 1991. <a href="https://doi.org/10.1145/103418.103474" target="_blank" rel="noopener noreferrer">doi:10.1145/103418.103474</a>. Defines non-malleable encryption: given a ciphertext, nobody can produce a different ciphertext whose plaintext is related to the first. Paillier lacks this property by design, and the Scenario B malleability attack and the Challenge exploit exactly that when they multiply an encryption of the boost into another voter’s ballot.</li>
+      <li><strong>Attack on ballot secrecy in an encrypted voting system.</strong> Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011. <a href="https://doi.org/10.1109/csf.2011.27" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2011.27</a>. Finds a vulnerability in the ballot secrecy of Helios 2.0, an open-source end-to-end verifiable voting system, uses it to break voter privacy in a mock election, and proves a fix; a deployed counterpart to the lab’s warning that encrypted, tagged ballots in Scenario B are still not a complete election protocol.</li>
+      <li><strong>Paillier generalization and voting applications.</strong> Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier&#39;s Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001. <a href="https://doi.org/10.1007/3-540-44586-2_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44586-2_9</a>. The original Damgård–Jurik follow-on generalizes Paillier and develops voting applications. It extends the encrypted-arithmetic learning path; the lab’s base Paillier implementation does not implement the full generalization.</li>
+      <li><strong>Threshold Paillier follow-on.</strong> Pierre-Alain Fouque, Guillaume Poupard, Jacques Stern. Sharing Decryption in the Context of Voting or Lotteries. Financial Cryptography 2000, LNCS 1962, pp. 90–104, 2001. <a href="https://doi.org/10.1007/3-540-45472-1_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45472-1_7</a>. Original distributed Paillier construction for voting and lotteries. This is the threshold-decryption extension reading; the lab’s single-key encrypted tally does not itself distribute decryption authority.</li>
+      <li><strong>From homomorphic encryption to multiparty computation.</strong> Ronald Cramer, Ivan Damgård, Jesper B. Nielsen. Multiparty Computation from Threshold Homomorphic Encryption. EUROCRYPT 2001, LNCS 2045, pp. 280–300, 2001. <a href="https://doi.org/10.1007/3-540-44987-6_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44987-6_18</a>. Original construction showing how threshold homomorphic encryption supports secure multiparty computation. It provides a next step beyond the lab’s encrypted arithmetic and tally; the full MPC protocol is not implemented here.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">FHE Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer class="scripture-footer">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">crypto-lab-elgamal-plain</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">crypto-lab-fhe-arena</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">crypto-lab-threshold-decrypt</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a></p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
     <script type="module" src="/src/main.ts"></script>

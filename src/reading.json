@@ -8,6 +8,36 @@
     "note": "Original publication of the additively homomorphic construction demonstrated here."
   },
   {
+    "label": "Original Monte Carlo factoring method",
+    "citation": "John M. Pollard. A Monte Carlo method for factorization. BIT Numerical Mathematics 15(3), pp. 331–334, 1975.",
+    "doi": "10.1007/BF01933667",
+    "checkedUtc": "2026-12-23",
+    "note": "The original paper of the Monte Carlo factoring method known as Pollard rho. Attack the key in Step 1 runs it, in Brent’s variant, against the N of the key you just generated; when it splits N, the page rebuilds λ from the two primes and decrypts your Step 2 ciphertext."
+  },
+  {
+    "label": "Brent’s variant of the rho method",
+    "citation": "Richard P. Brent. An improved Monte Carlo factorization algorithm. BIT Numerical Mathematics 20(2), pp. 176–184, 1980.",
+    "doi": "10.1007/BF01933190",
+    "checkedUtc": "2026-12-23",
+    "note": "An improved version of Pollard’s Monte Carlo factorization algorithm. It is the variant that the factoring worker behind Attack the key runs, so this is the algorithm whose steps the exhibit counts before it splits N or runs out of budget."
+  },
+  {
+    "label": "Non-malleable encryption",
+    "citation": "Danny Dolev, Cynthia Dwork, Moni Naor. Non-malleable cryptography. Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), pp. 542–552, 1991.",
+    "doi": "10.1145/103418.103474",
+    "catalogId": "CL10145",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines non-malleable encryption: given a ciphertext, nobody can produce a different ciphertext whose plaintext is related to the first. Paillier lacks this property by design, and the Scenario B malleability attack and the Challenge exploit exactly that when they multiply an encryption of the boost into another voter’s ballot."
+  },
+  {
+    "label": "Attack on ballot secrecy in an encrypted voting system",
+    "citation": "Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011.",
+    "doi": "10.1109/csf.2011.27",
+    "catalogId": "EP2010-0625",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds a vulnerability in the ballot secrecy of Helios 2.0, an open-source end-to-end verifiable voting system, uses it to break voter privacy in a mock election, and proves a fix; a deployed counterpart to the lab’s warning that encrypted, tagged ballots in Scenario B are still not a complete election protocol."
+  },
+  {
     "label": "Paillier generalization and voting applications",
     "citation": "Ivan Damgård, Mads Jurik. A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System. PKC 2001, LNCS 1992, pp. 119–136, 2001.",
     "doi": "10.1007/3-540-44586-2_9",
