@@ -35,6 +35,7 @@ import {
 } from './input';
 import { isCurrentKeySession } from './session';
 import { mountPaillierGateChallenge } from './student-challenge';
+import { mountExhibitStrip } from './exhibit-strip';
 import './style.css';
 
 type GenerateRequest = {
@@ -87,8 +88,18 @@ app.innerHTML = `
       </aside>
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Generate a keypair</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypt and decrypt</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Homomorphic addition</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Weighted aggregation</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Rewriting a sealed ballot</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+      </ol>
+    </nav>
 
-    <section class="panel panel-wide">
+    <section class="panel panel-wide" id="exhibit-1">
       <div class="section-heading">
         <div>
           <p class="section-kicker">Step 1</p>
@@ -192,7 +203,7 @@ app.innerHTML = `
     </section>
 
     <section class="workspace-grid">
-      <article class="panel">
+      <article class="panel" id="exhibit-2">
         <div class="section-heading">
           <div>
             <p class="section-kicker">Step 2</p>
@@ -268,7 +279,7 @@ app.innerHTML = `
         </div>
       </article>
 
-      <article class="panel">
+      <article class="panel" id="exhibit-3">
         <div class="section-heading">
           <div>
             <p class="section-kicker">Step 3</p>
@@ -322,7 +333,7 @@ app.innerHTML = `
         <div id="sum-result" class="result-box" role="status" aria-live="polite">The decrypted result will appear here.</div>
       </article>
 
-      <article class="panel">
+      <article class="panel" id="exhibit-4">
         <div class="section-heading">
           <div>
             <p class="section-kicker">Scenario A · confidentiality</p>
@@ -360,7 +371,7 @@ app.innerHTML = `
         <div id="aggregation-result" class="result-box" role="status" aria-live="polite">The encrypted total and weighted total will appear here.</div>
       </article>
 
-      <article class="panel">
+      <article class="panel" id="exhibit-5">
         <div class="section-heading">
           <div>
             <p class="section-kicker">Scenario B · integrity</p>
@@ -1733,3 +1744,5 @@ if (challenge) {
   openOldLinks();
   window.addEventListener('hashchange', openOldLinks);
 }
+
+mountExhibitStrip();
