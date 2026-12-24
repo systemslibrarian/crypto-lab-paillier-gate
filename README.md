@@ -122,7 +122,7 @@ npm run test:challenge-mutations # proves that the Challenge tests notice a brok
 ```
 
 - **97 unit tests**, 8 of them for the Challenge.
-- **9 tests for the Python kit**, which has its own separate Python version of the game.
+- **16 tests for the Python kit**, which has its own separate Python version of the game.
 - **39 browser tests**, 13 of them for the Challenge. These run real Python in the page.
 - **46 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the
   production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
