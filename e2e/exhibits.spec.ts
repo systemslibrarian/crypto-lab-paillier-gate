@@ -645,3 +645,17 @@ test('the give-up estimate agrees with the prime size it names', async ({ page }
   expect(text).toContain('SP 800-57 Part 1 Rev. 5, Table 2');
   expect(text).not.toContain('entire argument for 2048-bit moduli');
 });
+
+test('the page has its own icon, so the browser does not ask for a missing one', async ({ page }) => {
+  await page.goto('.');
+  const icon = page.locator('link[rel="icon"]');
+  await expect(icon).toHaveCount(1);
+  // The icon must also load as a picture: a "#" that is not written as %23 would cut it off.
+  const width = await icon.evaluate(async (link: HTMLLinkElement) => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(width).toBeGreaterThan(0);
+});
